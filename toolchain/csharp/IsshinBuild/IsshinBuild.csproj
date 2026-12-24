@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(ExternalToolsRoot)/Smithbox/src/Havok/Havok.Core/Havok.Core.csproj" />
+    <ProjectReference Include="$(ExternalToolsRoot)/Smithbox/src/Havok/Havok.Formats/Havok.Formats.csproj" />
+    <ProjectReference Include="$(ExternalToolsRoot)/Smithbox/src/Havok/Havok.Shared/Havok.Shared.csproj" />
+    <ProjectReference Include="$(ExternalToolsRoot)/Smithbox/src/Havok/Classes/Havok.hk2016/Havok.hk2016.csproj" />
+    <ProjectReference Include="$(ExternalToolsRoot)/Smithbox/src/Havok/Classes/Havok.hk2018/Havok.hk2018.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="$(ExternalToolsRoot)/Smithbox/src/Smithbox.Program/Utilities/Havok/SplineCompressedAnimation.cs" Link="Smithbox/SplineCompressedAnimation.cs" />
+    <Compile Include="$(ExternalToolsRoot)/Smithbox/src/Smithbox.Program/Utilities/Havok/SplineCompressedLayout.cs" Link="Smithbox/SplineCompressedLayout.cs" />
+    <Compile Include="$(ExternalToolsRoot)/Smithbox/src/Smithbox.Program/Utilities/Havok/SplineCompressedEncoder.cs" Link="Smithbox/SplineCompressedEncoder.cs" />
+  </ItemGroup>
+</Project>

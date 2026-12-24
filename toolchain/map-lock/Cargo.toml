@@ -1,0 +1,26 @@
+[package]
+name = "limveld_isshin_lock"
+version = "0.1.2"
+edition = "2021"
+description = "Force Limveld sorties to a fixed non-special map pattern (DLL, no config)"
+
+[lib]
+name = "LimveldIsshinLock"
+crate-type = ["cdylib"]
+
+[dependencies]
+windows-sys = { version = "0.101", features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_System_Diagnostics_Debug",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Memory",
+  "Win32_System_Threading",
+] }
+
+[profile.release]
+panic = "abort"
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = "symbols"

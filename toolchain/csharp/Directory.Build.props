@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- 使用者自备的外部格式库根目录。仓库不包含这些库的源码或二进制。 -->
+    <ExternalToolsRoot Condition="'$(ExternalToolsRoot)' == ''">$(MSBuildThisFileDirectory)../external</ExternalToolsRoot>
+  </PropertyGroup>
+</Project>

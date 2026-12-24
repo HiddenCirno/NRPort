@@ -1,0 +1,4 @@
+boss,skill_group,effect_id,duration_s,animation_id,tae_start_s,tae_end_s,template_effect,queue_flag,cast_event,queue_event,display_name
+c6390,thunder,639370,20,100003055,0,0.1,46376,49242964,49249008,49249010,雷击
+c6390,thunder,639370,20,100003056,0,0.1,46376,49242965,49249008,49249011,雷击
+c6390,dragon,639371,30,100003090,0,0.1,46376,49242966,49249009,49249012,双龙闪

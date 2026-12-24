@@ -1,0 +1,218 @@
+﻿table,id,field,OPT201,Final202,role
+AtkParam_Npc,6390008,atkAttribute,4,3,other
+AtkParam_Npc,6390010,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390010,atkAttribute,1,0,active
+AtkParam_Npc,6390011,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390011,atkAttribute,1,0,active
+AtkParam_Npc,6390012,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390012,atkAttribute,1,0,active
+AtkParam_Npc,6390013,atkAttribute,1,0,other
+AtkParam_Npc,6390014,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390014,atkAttribute,3,2,active
+AtkParam_Npc,6390015,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390015,atkAttribute,1,0,active
+AtkParam_Npc,6390016,guardCutCancelRate,-30,0,other
+AtkParam_Npc,6390016,atkAttribute,1,0,other
+AtkParam_Npc,6390020,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390020,atkAttribute,1,0,active
+AtkParam_Npc,6390030,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390030,atkAttribute,1,0,active
+AtkParam_Npc,6390031,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390031,atkAttribute,1,0,active
+AtkParam_Npc,6390040,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390040,atkAttribute,1,0,active
+AtkParam_Npc,6390041,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390041,atkAttribute,1,0,active
+AtkParam_Npc,6390042,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390042,atkAttribute,1,0,active
+AtkParam_Npc,6390050,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390050,atkAttribute,1,0,active
+AtkParam_Npc,6390051,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390051,atkAttribute,1,0,active
+AtkParam_Npc,6390080,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390080,atkAttribute,1,0,active
+AtkParam_Npc,6390090,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390090,atkAttribute,1,0,active
+AtkParam_Npc,6390100,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390100,atkAttribute,1,0,active
+AtkParam_Npc,6390110,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390110,atkAttribute,3,2,active
+AtkParam_Npc,6390120,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390120,atkAttribute,1,0,active
+AtkParam_Npc,6390130,guardCutCancelRate,-30,0,other
+AtkParam_Npc,6390130,atkAttribute,1,0,other
+AtkParam_Npc,6390131,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390131,atkAttribute,1,0,active
+AtkParam_Npc,6390132,guardCutCancelRate,-30,0,other
+AtkParam_Npc,6390132,atkAttribute,1,0,other
+AtkParam_Npc,6390135,guardCutCancelRate,-30,0,other
+AtkParam_Npc,6390135,atkAttribute,1,0,other
+AtkParam_Npc,6390136,guardCutCancelRate,-30,0,other
+AtkParam_Npc,6390136,atkAttribute,1,0,other
+AtkParam_Npc,6390150,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390150,atkAttribute,1,0,active
+AtkParam_Npc,6390160,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390160,atkAttribute,1,0,active
+AtkParam_Npc,6390161,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390161,atkAttribute,1,0,active
+AtkParam_Npc,6390162,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390162,atkAttribute,1,0,active
+AtkParam_Npc,6390170,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390170,atkAttribute,1,0,active
+AtkParam_Npc,6390180,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390180,atkAttribute,1,0,active
+AtkParam_Npc,6390200,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390200,atkAttribute,1,0,active
+AtkParam_Npc,6390220,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390220,atkAttribute,1,0,active
+AtkParam_Npc,6390230,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390230,atkAttribute,1,0,active
+AtkParam_Npc,6390240,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390240,atkAttribute,1,0,active
+AtkParam_Npc,6390260,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390260,atkAttribute,1,0,active
+AtkParam_Npc,6390270,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390270,atkAttribute,9,0,active
+AtkParam_Npc,6390280,atkAttribute,2,1,other
+AtkParam_Npc,6390291,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390291,atkAttribute,1,0,active
+AtkParam_Npc,6390320,guardCutCancelRate,-30,0,other
+AtkParam_Npc,6390320,atkAttribute,1,0,other
+AtkParam_Npc,6390321,guardCutCancelRate,-30,0,other
+AtkParam_Npc,6390321,atkAttribute,1,0,other
+AtkParam_Npc,6390351,guardCutCancelRate,-30,0,other
+AtkParam_Npc,6390351,atkAttribute,1,0,other
+AtkParam_Npc,6390352,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390352,atkAttribute,1,0,active
+AtkParam_Npc,6390360,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390360,atkAttribute,1,0,active
+AtkParam_Npc,6390390,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390390,atkAttribute,1,0,active
+AtkParam_Npc,6390400,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390400,atkAttribute,1,0,active
+AtkParam_Npc,6390500,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390500,atkAttribute,1,0,active
+AtkParam_Npc,6390501,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390501,atkAttribute,1,0,active
+AtkParam_Npc,6390502,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390502,atkAttribute,1,0,active
+AtkParam_Npc,6390503,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390503,atkAttribute,1,0,active
+AtkParam_Npc,6390510,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390510,atkAttribute,1,0,active
+AtkParam_Npc,6390511,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390511,atkAttribute,1,0,active
+AtkParam_Npc,6390512,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390512,atkAttribute,1,0,active
+AtkParam_Npc,6390520,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390520,atkAttribute,1,0,active
+AtkParam_Npc,6390521,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390521,atkAttribute,1,0,active
+AtkParam_Npc,6390530,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390530,atkAttribute,1,0,active
+AtkParam_Npc,6390542,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390542,atkAttribute,1,0,active
+AtkParam_Npc,6390543,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390543,atkAttribute,1,0,active
+AtkParam_Npc,6390550,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390550,atkAttribute,1,0,active
+AtkParam_Npc,6390560,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390560,atkAttribute,1,0,active
+AtkParam_Npc,6390561,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390561,atkAttribute,1,0,active
+AtkParam_Npc,6390580,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390580,atkAttribute,1,0,active
+AtkParam_Npc,6390590,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390590,atkAttribute,1,0,active
+AtkParam_Npc,6390591,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390591,atkAttribute,1,0,active
+AtkParam_Npc,6390600,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390600,atkAttribute,3,2,active
+AtkParam_Npc,6390601,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390601,atkAttribute,3,2,active
+AtkParam_Npc,6390610,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390610,atkAttribute,1,0,active
+AtkParam_Npc,6390620,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390620,atkAttribute,1,0,active
+AtkParam_Npc,6390640,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390640,atkAttribute,1,0,active
+AtkParam_Npc,6390641,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390641,atkAttribute,1,0,active
+AtkParam_Npc,6390642,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390642,atkAttribute,1,0,active
+AtkParam_Npc,6390643,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390643,atkAttribute,1,0,active
+AtkParam_Npc,6390644,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390644,atkAttribute,1,0,active
+AtkParam_Npc,6390650,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390650,atkAttribute,1,0,active
+AtkParam_Npc,6390651,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390651,atkAttribute,1,0,active
+AtkParam_Npc,6390660,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390660,atkAttribute,1,0,active
+AtkParam_Npc,6390661,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390661,atkAttribute,1,0,active
+AtkParam_Npc,6390670,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390670,atkAttribute,1,0,active
+AtkParam_Npc,6390671,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390671,atkAttribute,1,0,active
+AtkParam_Npc,6390680,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390680,atkAttribute,1,0,active
+AtkParam_Npc,6390690,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390690,atkAttribute,1,0,active
+AtkParam_Npc,6390692,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390692,atkAttribute,9,0,active
+AtkParam_Npc,6390700,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390700,atkAttribute,1,0,active
+AtkParam_Npc,6390710,atkAttribute,1,0,other
+AtkParam_Npc,6390711,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390711,atkAttribute,1,0,active
+AtkParam_Npc,6390750,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390750,atkAttribute,4,3,active
+AtkParam_Npc,6390760,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390760,atkAttribute,4,3,active
+AtkParam_Npc,6390800,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390800,atkAttribute,9,2,active
+AtkParam_Npc,6390801,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390801,atkAttribute,9,2,active
+AtkParam_Npc,6390810,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390810,atkAttribute,9,2,active
+AtkParam_Npc,6390811,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390811,atkAttribute,9,2,active
+AtkParam_Npc,6390812,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390812,atkAttribute,9,2,active
+AtkParam_Npc,6390813,guardCutCancelRate,-30,0,active
+AtkParam_Npc,6390813,atkAttribute,9,2,active
+AtkParam_Npc,6390940,atkAttribute,3,2,other
+AtkParam_Npc,6390941,atkAttribute,3,2,other
+Bullet,63900250,atkAttribute,4,254,no override
+Bullet,63900251,atkAttribute,4,254,no override
+Bullet,63900253,atkAttribute,4,254,no override
+Bullet,63900270,atkAttribute,4,254,no override
+Bullet,63900271,atkAttribute,0,254,no override
+Bullet,63900272,atkAttribute,4,254,no override
+Bullet,63900273,atkAttribute,4,254,no override
+Bullet,63900274,atkAttribute,0,254,no override
+Bullet,63900275,atkAttribute,4,254,no override
+Bullet,63900360,atkAttribute,4,254,no override
+Bullet,63900361,atkAttribute,4,254,no override
+Bullet,63900362,atkAttribute,4,254,no override
+Bullet,63900630,atkAttribute,4,254,no override
+Bullet,63900631,atkAttribute,4,254,no override
+Bullet,63900632,atkAttribute,4,254,no override
+Bullet,63900635,atkAttribute,4,254,no override
+Bullet,63900639,atkAttribute,4,254,no override
+Bullet,63900691,atkAttribute,4,254,no override
+Bullet,63900692,atkAttribute,0,254,no override
+Bullet,63900693,atkAttribute,4,254,no override
+Bullet,63900694,atkAttribute,0,254,no override
+Bullet,63900800,atkAttribute,0,254,no override
+Bullet,63900801,atkAttribute,0,254,no override
+Bullet,63900810,atkAttribute,0,254,no override
+Bullet,63900811,atkAttribute,0,254,no override
+Bullet,63900812,atkAttribute,0,254,no override
+Bullet,63900813,atkAttribute,0,254,no override
+Bullet,63900980,atkAttribute,4,254,no override
+Bullet,63900981,atkAttribute,4,254,no override
+Bullet,63900986,atkAttribute,4,254,no override
+Bullet,63900987,atkAttribute,4,254,no override
