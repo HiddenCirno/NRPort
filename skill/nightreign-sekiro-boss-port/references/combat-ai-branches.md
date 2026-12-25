@@ -10,6 +10,7 @@
 4. **实例状态**：每 Boss 状态放实体 Number/Timer/`StringIndexedNumber`（带前缀）或私有效果，登记槽位；Lua 全局/上变量多实例共享。旧项目 `ISSHIN_PHASE` 是历史包袱，不复制给新 Boss。
 5. **注册 vs 运行时**：`RegisterTableGoal` 会改全局 `Goal` 和当前环境 `g_GoalTable`；运行时从正确的 `self` 或捕获的方法分派。检查文件末尾是否再次覆盖入口、`AfterAttackAct` 是否另有定义。
 6. **打包与验证**：校验 `script/<id>_battle.luabnd.dcx` 成员名、注册 ID、符号、源码/预编译与 `.luagnl`。开发源码能跑不等于预编译堆预算够；交付前检查实际加载的是编译产物。
+7. **不要用 `pcall` 或强插掩盖“不出招”**：先证明自然决策能落到 NR 行为图中真实存在的状态、事件与动作槽（走跑/转身/攻击/步法）；源图整图转换后这些通常不成立。按目标 API 签名适配（例：`Replanning` 与 `Replaning` 的差异），不要改变自然选招或用 `Interrupt` 空队强插替代修复。
 
 ## 2. 普通选招、Interrupt 与 Kengeki 不是一回事
 

@@ -1,6 +1,6 @@
 ---
 name: nightreign-sekiro-boss-port
-description: "《只狼》Boss →《艾尔登法环：黑夜君临》(Nightreign) 离线 me3 MOD 的实战移植与排错工作流，提炼自剑圣苇名一心 c5400→c6390 项目。用于/触发：只狼Boss移植、只狼→黑夜君临、把一心/其他只狼 Boss 做成可召唤或守夜 Boss、单招全链路验收、ID 与 SpEffect 审计、战斗 AI/TAE/行为图迁移、剑戟 Kengeki、打防变招、距离变招、攻击复读与技能冷却、转阶段与地图事件/对话、守夜结算、投射体/Judge、削韧与跨游戏属性枚举、Havok 布料、单包发布回读。English: port Sekiro bosses to Nightreign offline me3 mod or extend/repair an existing Sekiro boss port with evidence-first combat, TAE, AI, distance/guard branch, cloth and release verification. For non-Sekiro sources or generic Nightreign modding use nightreign-boss-port / nightreign-modding."
+description: "《只狼》Boss →《艾尔登法环：黑夜君临》(Nightreign) 离线 me3 MOD 的实战移植与排错工作流，提炼自剑圣苇名一心 c5400→c6390 项目，以及永真 c7400→c6392 的 NR 原生行为图/根运动案例。用于/触发：只狼Boss移植、只狼→黑夜君临、把一心/其他只狼 Boss 做成可召唤或守夜 Boss、单招全链路验收、ID 与 SpEffect 审计、战斗 AI/TAE/行为图迁移、NR 原生行为图、卡 anim 0/NPC 待机、根运动丢失、剑戟 Kengeki、打防变招、距离变招、攻击复读与技能冷却、转阶段与地图事件/对话、守夜结算、投射体/Judge、削韧与跨游戏属性枚举、Havok 布料、单包发布回读。English: port Sekiro bosses to Nightreign offline me3 mod or extend/repair an existing Sekiro boss port with evidence-first combat, TAE, AI, native behavior graph/root motion, distance/guard branch, cloth and release verification. For non-Sekiro sources or generic Nightreign modding use nightreign-boss-port / nightreign-modding."
 ---
 
 # 只狼 Boss → 黑夜君临：实战移植工作流
@@ -66,9 +66,10 @@ producer（TAE 66/67、NpcParam 常驻、Atk/Bullet、周期/链式 SpEffect、�
 
 - 先列实际选择器和 `animIdOffset`：`a000`、`a001` 偏移 `1,000,000`、`a100` 偏移 `100,000,000` 都可能是不同动作，不要假设同名编号通用。替换片段前列出所有导入它的 TAE。
 - 新动作需要状态入口、过渡、CMSG 选择器、`aNNN_<id>` 叶子、实际 HKX 与 TAE 同时存在；只有状态名或只有 HKX 都不够。保留播放模式（循环/单播）。
+- **不要直接把只狼整张行为图转成 hk2018 后套在 NR 角色壳上。** 先按 NR 公共 HKS 的 `ExecMove / ExecTurn / ExecAIAttack / ExecStep` 契约审计动作槽（走跑 `2000–2003/2100`、转身 `5000–5003`、步法 `6001–6003`、攻击 `W_AttackN` 状态/事件）；优先用已验证的 NR 原生行为图与角色 HKS 底座，按槽位接入源动作、TAE 与 AI。只改 `Idle_SM.startStateId`、加 `pcall` 或在 `Interrupt` 空队强插攻击不能替代槽位契约审计（永真 P1 0.2.5 案例）。
 - TAE 按源/目标两份模板逐字段转换；先看事件类型、长度、枚举、单位、速度；`params=null` 是未解码，不是 0。保留负值哨兵和必要填充，未知字段不要批量清零。
 - `type 1` 判定窗、`type 2` 发射、`type 66/67` SpEffect、`type 96` 演出/音效、`type 129` 等分别核对；96 一心的 32B 记录与 129 单次播放模式不是通用猜测。
-- 释放/AI 窗口（`224` 朝向、JT23/78/79/86/122 等）依据源意图与实际根转动/末段，不是统一贴到最后一次命中；过早截断、过迟停顿。根运动 `<= 29.7s / 892 reference samples`（NR 安全经验）。
+- 释放/AI 窗口（`224` 朝向、JT23/78/79/86/122 等）依据源意图与实际根转动/末段，不是统一贴到最后一次命中；过早截断、过迟停顿。根运动 `<= 29.7s / 892 reference samples`（NR 安全经验）。转换模板必须带 `hkaDefaultAnimatedReferenceFrame`；用不含参考帧的 idle 模板会把 `m_extractedMotion` 置空，使跑、转身与攻击位移静默丢失。回读末位移/末旋转后再判定通过。
 - 转身滑步先分离“选错动作/转不到位/接招过早”：按实际 HKX 根旋转读最后变化帧，再对照源时间；窗口晚于转到位，不凭左右对称补没有源事件的片段。
 
 ### 攻击判定与跨游戏字段
@@ -150,6 +151,8 @@ producer（TAE 66/67、NpcParam 常驻、Atk/Bullet、周期/链式 SpEffect、�
 | 近身伤害翻倍 | 同帧近战+子弹、父弹多击、命中间隔、重复事件 | 先砍攻击行 |
 | 有伤无光/音画错位 | 实际 SfxResBankId 的 fxr/bank、TAE 与 Talk 音源是否重复 | 重造整套 FX |
 | 待机/不追击/P2 不启动 | 07 决策树：胜出文件→脚本请求→注册→回调→阶段→候选→子目标→播放→伤害 | 叠定时器/强制动作 |
+| 召唤后停 anim 0（NPC 待机）/ 整图转换后不出招 | 是否用 NR 原生行为图底座；`ExecMove/ExecTurn/ExecAIAttack/ExecStep` 槽位与图内状态/事件/叶子；自然 AI 契约 | 只改 `Idle_SM.startStateId`、加 `pcall`、空队强插；整张源图直套 |
+| 动作能播但原地滑/不位移/不转身 | 实际 `m_extractedMotion` 是否为 null；模板是否带 `hkaDefaultAnimatedReferenceFrame`；末位移/末旋转与骨映射 | 只看轨道数或 HKX 可读；为源无位移片段补造根运动 |
 | 同一招反复起手 | 先 HKS 请求路由/状态上报/过渡，再 AI 冷却/权重 | 直接延长 CD |
 | 打防没变招/误触发 | 先分敌我攻防与多路信号；逐刀资格、窗口、单侧、冷却、候选、误归因 | 把所有盾/格挡当同一事件 |
 | 距离变招不触发 | producer 可达/周期/映射/观察/阈值/目的动作存在/窗口正负控 | 凭 consumer 硬接 |

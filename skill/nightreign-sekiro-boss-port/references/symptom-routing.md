@@ -13,6 +13,8 @@
 | 有伤无光/光效不对 | 按真实 `SfxResBankId` 找 `sfxbnd`/FXR；实际命中窗与可见特效比较 | 重建整套 FX |
 | 没声音/音画错位 | 区分动作音/材质音/子弹音/Talk 语音；bank/媒体/短 ID/路由；TAE 与 Talk 是否重复同一句 | 直接替换媒体文件 |
 | 待机不追击/不派生 | 阶段决策树：胜出文件→请求→注册→回调→阶段→候选→子目标→播放→伤害 | 叠定时器/强制动作 |
+| 召唤后停 anim 0（NPC 待机）/ 整图转换后不出招 | 是否用 NR 原生行为图底座；NR 公共 `ExecMove/ExecTurn/ExecAIAttack/ExecStep` 槽位（走跑 `2000–2003/2100`、转身 `5000–5003`、步法 `6001–6003`、攻击 `W_AttackN`）与图内状态/事件/叶子；自然 AI 契约 | 只改 `Idle_SM.startStateId`、加 `pcall`、空队强插；整张只狼图直套 |
+| 动作能播但原地滑/不位移/不转身 | 实际 `m_extractedMotion` 是否为 null；模板是否带 `hkaDefaultAnimatedReferenceFrame`；末位移/末旋转；轨道/骨映射 | 只看轨道数或 HKX 可读；为源无位移片段补造根运动 |
 | 转阶段卡住/无反应 | Event 0 可达、slot、实体、阈值/锁存旗、AI 启停、标记施加/观察目标、TAE 姿态、主 Goal | 同时改 Lua 和地图、强写完成旗 |
 | P2 不启动 | 用 `victory` 前先确认版本胜出、脚本请求、注册表 identity、过线独立回调、阶段状态 | 把预加载副本当主实体；`Set Character AI ID` 旧方案 |
 | 同一招复读 | 先 HKS 路由（是否 `ResetRequest`/状态上报/更新交还），再 AI CD/权重/阶段锁存/派生绕过 | 直接延长冷却 |

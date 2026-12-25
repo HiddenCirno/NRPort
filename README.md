@@ -2,7 +2,7 @@
 
 《只狼》Boss →《艾尔登法环：黑夜君临》(ELDEN RING NIGHTREIGN) 离线 `me3` 移植的**工作流、Skill、自制工具链与移植摘要**参考库。
 
-内容整理自剑圣·苇名一心 `c5400 → c6390` 的完整移植项目（训练场召唤 → 夜战守夜 → 转阶段/枪姿/打防/距离变招 → 第二夜结算 → 单包发布）。
+内容整理自剑圣·苇名一心 `c5400 → c6390` 的完整移植项目（训练场召唤 → 夜战守夜 → 转阶段/枪姿/打防/距离变招 → 第二夜结算 → 单包发布），以及柔剑·永真 `c7400 → c6392` 的训练场单阶段 P1 案例（0.2.5：NR 原生行为图、根运动恢复与自然 AI）。
 目标不是提供一份“换编号就能用”的万能脚本，而是把实际踩过的坑沉淀为**可复用的判断顺序、证据链与验收边界**。
 
 > **资产与第三方边界**
@@ -18,7 +18,7 @@
 
 | 路径 | 内容 |
 |---|---|
-| [`workflow/`](workflow/README.md) | 21 章实战手册：立项、ID 审计、模型/行为图/TAE、判定与投射体、AI 与阶段、对话/守夜结算、打防/距离变招、冷却、布料、平衡枚举、发布复检；附登记模板与分析示例 |
+| [`workflow/`](workflow/README.md) | 22 章实战手册：立项、ID 审计、模型/行为图/TAE、判定与投射体、AI 与阶段、对话/守夜结算、打防/距离变招、冷却、布料、平衡枚举、发布复检，以及永真 P1 的 NR 原生行为图与根运动案例；附登记模板与分析示例 |
 | [`skill/nightreign-sekiro-boss-port/`](skill/nightreign-sekiro-boss-port/SKILL.md) | 从手册提炼的可安装 Agent Skill；按阶段加载参考文档，保留硬规则、症状分诊和交付格式 |
 | [`toolchain/`](toolchain/README.md) | 本项目自行编写的分析、转换、校验工具源码（Python / C# / Rust），不含任何外部工具代码或游戏资产 |
 | [`notes/porting-summary.md`](notes/porting-summary.md) | 移植过程摘要：阶段时间线、关键取舍、最终结果与验证边界 |
@@ -29,7 +29,7 @@
 - 第一次接触 → 先读 [移植过程摘要](notes/porting-summary.md)，再浏览 [工作流目录](workflow/README.md)。
 - 要直接开始新 Boss 移植 → 阅读 [Skill](skill/nightreign-sekiro-boss-port/SKILL.md) 并按其阶段顺序推进。
 - 想看工具怎么配合流程 → 阅读 [自制工具链说明](toolchain/README.md)。
-- 要按问题排查（“没伤害”“P2 不起”“打防/距离变招不触发”“布料拉伸”）→ 看 [`workflow/04-ai.md`](workflow/04-ai.md)、[`workflow/07-qa.md`](workflow/07-qa.md)、[`workflow/09-guard-branches.md`](workflow/09-guard-branches.md)、[`workflow/18-havok-cloth.md`](workflow/18-havok-cloth.md)、[`workflow/21-distance-branches.md`](workflow/21-distance-branches.md) 或 Skill 的 `references/symptom-routing.md`。
+- 要按问题排查（“没伤害”“P2 不起”“打防/距离变招不触发”“布料拉伸”“召唤后停在 NPC 待机 anim 0 / 整图转换后不攻击”）→ 看 [`workflow/04-ai.md`](workflow/04-ai.md)、[`workflow/07-qa.md`](workflow/07-qa.md)、[`workflow/09-guard-branches.md`](workflow/09-guard-branches.md)、[`workflow/18-havok-cloth.md`](workflow/18-havok-cloth.md)、[`workflow/21-distance-branches.md`](workflow/21-distance-branches.md)、[`workflow/22-native-behavior-graph.md`](workflow/22-native-behavior-graph.md) 或 Skill 的 `references/symptom-routing.md`。
 
 ## 这套工作流的核心
 
@@ -121,6 +121,9 @@ skill/nightreign-sekiro-boss-port/
   新参数行可逆删除、TAE 仅改三个事件的 4-byte ID、39 项清单/35 个内容文件/唯一 DLL 保持完整。
 - **未做本轮声明**：2.0.3 整包本身、P2/P3 除 P1 外的距离分支、多人/Seamless Co-op 未逐项实机验收。
   静态回读、模拟、单机训练场、整包与多人是不同证据层；不要互相替代。
+- **另一案例：柔剑·永真 `c7400 → c6392` 训练场单阶段 P1（0.2.5）。** 以 0.1.6 的 NR 原生角色壳、行为图、HKS 与死亡层为底座，按 NR 槽位接入源走跑/转身/攻击/步法、TAE 判定与自然 P1 AI，并用带参考帧的模板恢复根运动；用户确认训练场战斗正常。
+  最终包为 `Emma-c6392-P1Combat-0.2.5-DEV.zip`（SHA-256 `11b60599f952992c04d54e67387b7de9605f0b8560b78c12bc21629579a945cf`），回读 25 条目、63 TAE、53 条攻击/弹体事件、52 条根运动轨道、373 状态。
+  音效/特效、完整剑戟/投技与数值平衡未验收；详见[第 22 章](workflow/22-native-behavior-graph.md)。
 
 详细过程见 [移植过程摘要](notes/porting-summary.md)。
 
