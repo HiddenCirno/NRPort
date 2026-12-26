@@ -1,6 +1,6 @@
 ---
 name: nightreign-sekiro-boss-port
-description: "《只狼》Boss →《艾尔登法环：黑夜君临》(Nightreign) 离线 me3 MOD 的实战移植与排错工作流，提炼自剑圣苇名一心 c5400→c6390 项目，以及永真 c7400→c6392 的 NR 原生行为图/根运动案例。用于/触发：只狼Boss移植、只狼→黑夜君临、把一心/其他只狼 Boss 做成可召唤或守夜 Boss、单招全链路验收、ID 与 SpEffect 审计、战斗 AI/TAE/行为图迁移、NR 原生行为图、卡 anim 0/NPC 待机、根运动丢失、剑戟 Kengeki、打防变招、距离变招、攻击复读与技能冷却、转阶段与地图事件/对话、守夜结算、投射体/Judge、削韧与跨游戏属性枚举、Havok 布料、单包发布回读。English: port Sekiro bosses to Nightreign offline me3 mod or extend/repair an existing Sekiro boss port with evidence-first combat, TAE, AI, native behavior graph/root motion, distance/guard branch, cloth and release verification. For non-Sekiro sources or generic Nightreign modding use nightreign-boss-port / nightreign-modding."
+description: "《只狼》Boss →《艾尔登法环：黑夜君临》(Nightreign) 离线 me3 MOD 的实战移植与排错工作流，提炼自剑圣苇名一心 c5400→c6390 项目，以及永真 c7400→c6392 的 NR 原生行为图/根运动与投技受身案例。用于/触发：只狼Boss移植、只狼→黑夜君临、把一心/其他只狼 Boss 做成可召唤或守夜 Boss、单招全链路验收、ID 与 SpEffect 审计、战斗 AI/TAE/行为图迁移、NR 原生行为图、卡 anim 0/NPC 待机、根运动丢失、剑戟 Kengeki、打防变招、距离变招、投技/双人同步/ThrowParam/玩家受身/共享玩家槽位、攻击复读与技能冷却、转阶段与地图事件/对话、守夜结算、投射体/Judge、削韧与跨游戏属性枚举、Havok 布料、单包发布回读。English: port Sekiro bosses to Nightreign offline me3 mod or extend/repair an existing Sekiro boss port with evidence-first combat, TAE, AI, native behavior graph/root motion, distance/guard branch, throw pairing/victim sync/retarget, cloth and release verification. For non-Sekiro sources or generic Nightreign modding use nightreign-boss-port / nightreign-modding."
 ---
 
 # 只狼 Boss → 黑夜君临：实战移植工作流
@@ -23,8 +23,8 @@ description: "《只狼》Boss →《艾尔登法环：黑夜君临》(Nightreig
 | 1 源解析 | 只读提取源与目标；按完整动画 ID 建逐招表（选择器、片段、时长、根运动、判定/发射/事件/音画） | 每招可定位到实际源文件；导出带哈希 | `references/pipeline-assets.md` §2 |
 | 2 ID/效果 | 原版+整合包+有效覆盖层+项目预留四份索引；建 `源表/ID/语义 → 目标表/ID` 映射 | 无未解释冲突、孤立引用、覆盖歧义；SpEffect 读写两端都通 | `references/pipeline-assets.md` §3 |
 | 3 角色壳与物理 | 容器、骨架、动画集、行为图、FLVER/材质/贴图、Dummy、受击体/攻击体、常驻效果与参数行 | 可召唤、锁定、被打、死亡、再召唤；外观与碰撞分层验证 | `references/pipeline-assets.md` §2、`references/cloth-motion.md` |
-| 4 动作/TAE/判定 | 选真实选择器与偏移；补需要的状态/叶子；按目标模板转换 TAE、Behavior、Atk/Bullet；修发射/判定链 | 单招点播与自然选招都能完整退出再进入；无重复伤害/漏伤 | `references/pipeline-assets.md` §4 |
-| 5 AI/战斗分支 | 源 Lua → 目标 Goal；普通选招、Interrupt、Kengeki、玩家打防、距离变招、冷却分开；离线固定输入对照 | 注册→回调→条件→清队/派发→动作播放逐层有证据 | `references/combat-ai-branches.md` |
+| 4 动作/TAE/判定 | 选真实选择器与偏移；补需要的状态/叶子；按目标模板转换 TAE、Behavior、Atk/Bullet；修发射/判定链与投技/受身配对 | 单招点播与自然选招都能完整退出再进入；无重复伤害/漏伤 | `references/pipeline-assets.md` §4、`references/throw-sync.md` |
+| 5 AI/战斗分支 | 源 Lua → 目标 Goal；普通选招、Interrupt、Kengeki、玩家打防、距离变招、投技追击、冷却分开；离线固定输入对照 | 注册→回调→条件→清队/派发→动作播放逐层有证据 | `references/combat-ai-branches.md`、`references/throw-sync.md` |
 | 6 阶段/事件/对话 | 先训练场后地图；按最小方案决定是否要 EMEVD；TalkID→ESD→TalkParam→字幕/语音分链核对 | 自然过线、跨线、受击、远离、死亡、重开、二次出击 | `references/nightlord-release.md` §1–2 |
 | 7 守夜/平衡/润色 | 夜次槽与结算、奖励、夜二传送；伤害/削韧/属性枚举/异常/冷却/转身/布料/血迹 | 训练场与出击各自验收；数值有来源或明确标为适配 | `references/nightlord-release.md` §3、`references/cloth-motion.md` |
 | 8 回归发布 | 单包构建；回读差异可逆还原；启动器预检；实际部署核对；归档与回退 | 从最终 ZIP 回拆复检通过；只含计划内差异；旧包保留 | `references/nightlord-release.md` §4 |
@@ -107,6 +107,15 @@ producer（TAE 66/67、NpcParam 常驻、Atk/Bullet、周期/链式 SpEffect、�
 5. 只改 TAE 已有 `type 67` 载荷中对应窗口的 4-byte 效果 ID（或按源精确新增）；保持时间、载荷其余字段与其他事件。写入后回读：新效果行、周期子 ID、阈值、目的动作 Judge/行为行均存在；移除新增行后 regulation 可逐字节还原。
 6. 不凭“有分支/有事件”宣称实机可用。训练场做正控（在窗口内满足距离/角度）、负控（超距/窗口外/方向不对）、已出刀后靠近、侧背接近；记录实际动作号与时间。
 
+### 投技与双人同步（Throw / victim sync）
+
+1. **四条链一起闭**：`起手 Atk（throwFlag=1 / throwTypeId）→ 私有 ThrowParam → 攻击方 atkAnimId（type304 第二整数→结算 Judge；type67→投中信号）→ 玩家 defAnimId → AI 追击`。抓取行只抓取，结算 Judge 只结算一次；警告/命中信号不等于伤害（永真 3025/4100 案例）。
+2. 私有 `ThrowParam` 核对 `AtkChrId/DefChrId/throwTypeId/atkAnimId/defAnimId/atkSorbDmyId` 与引用唯一性；不要覆盖其它角色的配对或照搬源 `throwTypeId`。目标行为图已有投技槽时按目标语义映射。
+3. **玩家入口先审计再复用**：查行为图选择器、旧 `ThrowParam`、TAE 导入、HKS/脚本与整合包/底包引用；共享槽不是永久空闲。受身按目标骨架**骨名与父级**重定向，保留源帧数、根运动与时长；不要因时长相近代用别的角色动作。离线误差不替代实机姿势、落点与起身。
+4. **不改 `c0000.hks`/玩家行为图/骨架；共享玩家文件最小改动**：仅原地修改目标动作的时间表/指针与动画成员，其它动作、事件组与成员逐字节不变；锁定底包哈希，整文件覆盖须声明不合并及更新后复检。不要整份重写 TAE。
+5. 预警可保留源危字/原声并叠加平台特色音与 FX；FX 挂**本角色真实手 Dummy**，吸附点/受击点不等同手挂点。预演层移除抓取判定，正式版恢复。
+6. **投中追击有界**：`type67` 转私有 token 后用短 timer + flag 锁存；`IsThrowing()` 时先 Wait 再返回，不重入；仅非投技/非爬梯/双方 HP>0 才清队排一次追击（如 3026），抓空/过期/死亡不排；投技中屏蔽冲突信号，中断遍历全部 `GetSpecialEffectActivateInterruptType(i)`。先固定单招实机确认，再接自然 Kengeki/冷却；离线模拟只证明 Lua 状态机。
+
 ### 复读、请求路由与冷却
 
 - 先区分两个问题：**AI 为什么又可再选这招**（权重/阶段/冷却）与**已发请求为什么又被消费/重起**（HKS 路由/状态上报/过渡）。冷却已亮仍立刻重起 → 先查请求路由，不要先延长 CD。
@@ -156,6 +165,8 @@ producer（TAE 66/67、NpcParam 常驻、Atk/Bullet、周期/链式 SpEffect、�
 | 同一招反复起手 | 先 HKS 请求路由/状态上报/过渡，再 AI 冷却/权重 | 直接延长 CD |
 | 打防没变招/误触发 | 先分敌我攻防与多路信号；逐刀资格、窗口、单侧、冷却、候选、误归因 | 把所有盾/格挡当同一事件 |
 | 距离变招不触发 | producer 可达/周期/映射/观察/阈值/目的动作存在/窗口正负控 | 凭 consumer 硬接 |
+| 投技姿势不对/抓空也追击 | `type304` 结算 Judge、`ThrowParam` 配对、共享玩家入口选择器、受身骨名/父级/帧数、`type67` 锁存与 `IsThrowing` 等待 | 因时长相近借用其它角色动作；全局替换共享槽；Activate 直接排追击 |
+| 玩家受身卡住/其它玩家动作异常 | 目标动作时间表/释放事件类型、行为图入口、是否整份重写并改动其它动作/成员、底包基线 | 改 `c0000.hks`；照搬源事件；整份重写共享容器 |
 | 过线无反应/卡过场 | Event 0、slot、旗锁存/复位、标记施加与观察目标、TAE 标记、主 Goal | 同时改地图和 Lua, 强写旗 |
 | 台词没声/重叠 | TalkID→ESD→TalkParam→msgId→FMG、voiceId→bank/media、CallDone 当结束 | 直接换语音文件 |
 | 守夜黑雾/死亡/夜二不结算 | 真实槽与夜次、组、实体、事件链、旗、奖励字段、PlayArea | 用隐藏角色/固定禁用 |
@@ -184,9 +195,10 @@ producer（TAE 66/67、NpcParam 常驻、Atk/Bullet、周期/链式 SpEffect、�
 |---|---|
 | 立项、目录、角色壳/物理、ID 台账、攻击/投射体、跨游戏枚举 | `references/pipeline-assets.md` |
 | Lua AI、回调与冷启动、打防/距离变招、Kengeki、冷却/复读、阶段迁移 | `references/combat-ai-branches.md` |
+| 投技配对、玩家受身重定向、共享玩家文件、预警与投后追击 | `references/throw-sync.md` |
 | 地图事件、Talk/语音字幕、守夜接入与结算、平衡、发布/联调 | `references/nightlord-release.md` |
 | 姿态/转身/起身、布料、血迹与画面性能 | `references/cloth-motion.md` |
 | 症状排查表、验收矩阵、决策树 | `references/symptom-routing.md` |
 | 新项目登记表模板与测试记录模板 | `assets/templates/` |
 
-项目内更完整的案例与原始工具记录：`JiMiLaw/docs/SekiroBossPort/`（21 章手册，含源/目标现场数据与构建脚本路径；只作为案例参考，不要把其中一心 ID、阈值、哈希当通用常量）。
+更完整的案例见本仓库 `workflow/`（23 章手册）及 `JiMiLaw/docs/SekiroBossPort/`（21 章项目原始现场记录）；只作为案例参考，不要把其中一心或永真的 ID、阈值、哈希当通用常量。
